@@ -3,194 +3,71 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#132b2a">
-<link rel="icon" href="data:,">
-<title>Honey, I Shrunk the Budget!</title>
+<meta name="theme-color" content="#111c1b">
+<title>Honey, I Shrunk the Budget! — 3D Chase</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@500;600&family=DM+Sans:wght@400;500;600;700;800;900&display=swap');
-:root{--ink:#172724;--cream:#fff8e8;--lime:#d3f36b;--coral:#ff745d;--mint:#91d7bc;--muted:#73817a}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#142a29;color:var(--ink);font-family:'DM Sans',system-ui,sans-serif}button{font:inherit;cursor:pointer}#game{width:100%;height:100%;position:relative;background:#182e2c;overflow:hidden}canvas{display:block;width:100%;height:100%;touch-action:none}
-#topbar{position:absolute;top:16px;left:18px;right:18px;display:flex;align-items:flex-start;gap:12px;pointer-events:none;z-index:2}.brand{background:var(--cream);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);border-radius:13px;padding:9px 14px;min-width:178px}.brand small{display:block;font:600 9px 'DM Mono',monospace;letter-spacing:.12em;color:#577065}.brand strong{font-size:15px;line-height:1.1;letter-spacing:-.04em}.brand strong span{color:#ed654e}.stat{background:#fff8e8;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);border-radius:12px;padding:8px 12px;min-width:92px}.stat label{display:block;font:600 9px 'DM Mono',monospace;letter-spacing:.1em;color:#6c7971}.stat b{font:800 18px 'DM Mono',monospace;letter-spacing:-.05em}.stat.money b{color:#1f805a}.stat.time b{color:#c85342}.budget{flex:1;max-width:360px;min-width:165px;background:#fff8e8;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);border-radius:12px;padding:8px 11px}.budgetline{display:flex;justify-content:space-between;align-items:center;font:600 9px 'DM Mono',monospace;letter-spacing:.08em}.budgetline b{font-size:12px;letter-spacing:0}.track{height:10px;margin-top:6px;border:2px solid var(--ink);background:#e7dfcb;border-radius:20px;overflow:hidden}.fill{height:100%;width:100%;background:#a1d85e;border-radius:10px;transition:width .3s,background .3s}.rightstats{margin-left:auto;display:flex;gap:10px;align-items:flex-start}.sound{pointer-events:auto;border:2px solid var(--ink);background:var(--cream);width:42px;height:42px;border-radius:12px;box-shadow:3px 3px 0 var(--ink);font-size:17px}
-#lower{position:absolute;left:18px;right:18px;bottom:16px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;pointer-events:none;z-index:2}.objective{background:var(--cream);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);border-radius:12px;padding:9px 13px;max-width:370px}.objective .eyebrow{font:600 9px 'DM Mono',monospace;letter-spacing:.1em;color:#64756a}.objective p{margin:3px 0 0;font-size:12px;font-weight:700}.objective em{color:#e45f4c;font-style:normal}.keys{display:flex;gap:5px;align-items:center;font:600 9px 'DM Mono',monospace;color:#fff5df;text-shadow:0 2px 2px #15302e}.key{display:inline-grid;place-items:center;min-width:21px;height:21px;border:1px solid #a4b7a8;border-bottom-width:3px;border-radius:5px;background:#294944;color:white;font:600 10px 'DM Mono',monospace}.keygroup{display:flex;gap:3px;align-items:center}.keyhint{margin-right:11px}.toast{position:absolute;left:50%;top:22%;transform:translate(-50%,-10px);opacity:0;background:#fff8e8;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);border-radius:12px;padding:10px 16px;font-weight:800;font-size:14px;transition:.22s;pointer-events:none;z-index:3;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
-#start,#end{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(90deg,rgba(15,37,34,.58),rgba(15,37,34,.08)),linear-gradient(0deg,rgba(15,37,34,.48),transparent 50%);z-index:5}.panel{width:min(540px,calc(100% - 30px));padding:clamp(22px,5vw,43px);background:var(--cream);border:3px solid var(--ink);border-radius:24px;box-shadow:9px 9px 0 rgba(16,37,34,.76);position:relative}.sticker{position:absolute;right:24px;top:23px;background:var(--lime);border:2px solid var(--ink);border-radius:50%;width:62px;height:62px;display:grid;place-items:center;transform:rotate(9deg);font:900 11px 'DM Mono',monospace;text-align:center;line-height:1.1}.kicker{font:600 10px 'DM Mono',monospace;letter-spacing:.16em;color:#63766b}.panel h1{font-size:clamp(34px,7vw,58px);line-height:.9;letter-spacing:-.075em;margin:12px 70px 12px 0}.panel h1 span{color:#ec674f}.panel .intro{font-size:14px;line-height:1.55;color:#52615a;max-width:410px;margin:0 0 19px}.how{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 21px}.how div{border:1.5px solid #d6d0bd;border-radius:11px;padding:10px 11px;font-size:11px;color:#52615a}.how b{display:block;color:var(--ink);font-size:12px;margin-bottom:3px}.btn{border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);border-radius:11px;padding:12px 18px;background:var(--coral);color:white;font-weight:900;font-size:14px;letter-spacing:-.02em;transition:transform .12s,box-shadow .12s}.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}.fine{margin-left:14px;font:500 9px 'DM Mono',monospace;color:#65756c}.endpanel{text-align:center}.endpanel .sticker{position:static;margin:0 auto 14px;transform:rotate(-7deg)}.endpanel h1{margin:8px 0;font-size:48px}.endpanel .intro{margin:8px auto 20px}.hidden{display:none!important}
-#touch{position:absolute;bottom:76px;left:14px;right:14px;display:none;justify-content:space-between;align-items:end;z-index:3;pointer-events:none}.dpad{display:grid;grid-template-columns:42px 42px 42px;grid-template-rows:42px 42px;gap:4px;pointer-events:auto}.touchbtn{border:1px solid #d4e0c5;border-bottom:4px solid #a6b79f;border-radius:12px;background:#264541dd;color:white;font:800 18px 'DM Mono',monospace;touch-action:none;user-select:none}.dpad .up{grid-column:2}.dpad .left{grid-column:1;grid-row:2}.dpad .down{grid-column:2;grid-row:2}.dpad .right{grid-column:3;grid-row:2}.actions{display:flex;gap:8px;pointer-events:auto}.actions .touchbtn{width:56px;height:56px;font-size:10px;line-height:1.1;color:var(--lime)}
-@media(max-width:720px){#topbar{top:9px;left:9px;right:9px;gap:6px;flex-wrap:wrap}.brand{padding:7px 9px;min-width:145px}.brand strong{font-size:12px}.brand small{font-size:8px}.stat{padding:6px 8px;min-width:68px}.stat b{font-size:15px}.stat label{font-size:8px}.budget{order:5;flex:1;max-width:none;padding:6px 9px}.rightstats{gap:6px}.sound{width:35px;height:35px}.objective{max-width:260px;padding:7px 9px}.objective p{font-size:10px}.keys{display:none}#lower{left:9px;right:9px;bottom:9px}#touch{display:flex}.panel{border-radius:18px}.fine{display:block;margin:12px 0 0}}
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@500;600&family=DM+Sans:wght@500;700;800;900&display=swap');
+:root{--ink:#172724;--cream:#fff8e8;--lime:#d7f66b;--coral:#ff735d;--mint:#91d7bc}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#111c1b;color:var(--ink);font-family:'DM Sans',system-ui,sans-serif}button{font:inherit}#game{position:fixed;inset:0}canvas{display:block;width:100%;height:100%}.hud{position:absolute;inset:0;pointer-events:none;z-index:5}.top{position:absolute;top:16px;left:18px;right:18px;display:grid;grid-template-columns:auto minmax(180px,320px) auto;gap:10px;align-items:start}.brand,.panel,.stat,.budget{background:rgba(255,248,232,.94);border:2px solid var(--ink);box-shadow:4px 4px 0 rgba(23,39,36,.72);border-radius:12px}.brand{padding:8px 12px}.brand small{display:block;font:600 8px 'DM Mono',monospace;letter-spacing:.12em;color:#66776f}.brand strong{font-size:14px}.brand strong span{color:#e45f4c}.budget{padding:8px 11px}.budgetline{display:flex;justify-content:space-between;font:600 9px 'DM Mono',monospace}.track{height:10px;margin-top:6px;border:2px solid var(--ink);border-radius:20px;overflow:hidden;background:#e4dcc7}.fill{height:100%;background:var(--lime);transition:.25s}.stats{display:flex;gap:8px;justify-content:flex-end}.stat{min-width:84px;padding:7px 10px}.stat label{display:block;font:600 8px 'DM Mono',monospace;color:#6c7971}.stat b{font:800 16px 'DM Mono',monospace}.objective{position:absolute;left:18px;bottom:18px;max-width:330px;padding:9px 12px}.objective small{display:block;font:600 8px 'DM Mono',monospace;color:#69796f}.objective b{display:block;margin-top:3px;font-size:12px}.toast{position:absolute;top:23%;left:50%;transform:translate(-50%,12px);opacity:0;background:var(--cream);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);border-radius:10px;padding:9px 14px;font-weight:900;transition:.18s}.toast.show{opacity:1;transform:translate(-50%,0)}.crosshair{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;border:1.5px solid rgba(255,248,232,.85);border-radius:50%;box-shadow:0 0 0 1px rgba(23,39,36,.4)}.crosshair:after{content:'';position:absolute;width:4px;height:4px;left:5.5px;top:5.5px;border-radius:50%;background:var(--lime)}.speed{position:absolute;right:18px;bottom:18px;text-align:right}.speed b{display:block;font:900 28px 'DM Mono',monospace;text-shadow:2px 2px 0 var(--cream)}.speed small{font:600 8px 'DM Mono',monospace}.screen{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(90deg,rgba(12,31,28,.75),rgba(12,31,28,.12));z-index:10}.panel.startpanel{width:min(540px,calc(100% - 30px));padding:38px}.panel h1{font-size:clamp(42px,7vw,64px);line-height:.86;letter-spacing:-.07em;margin:12px 0}.panel h1 span{color:#ed674f}.panel p{line-height:1.5;color:#52615a}.how{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0}.how div{border:1.5px solid #d7d0bc;border-radius:10px;padding:9px;font-size:11px}.how b{display:block;margin-bottom:3px}.btn{pointer-events:auto;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);border-radius:10px;padding:12px 18px;background:var(--coral);color:white;font-weight:900}.hidden{display:none!important}.dpad{display:none;position:absolute;left:12px;bottom:18px;pointer-events:auto}.dpad button,.actions button{width:54px;height:54px;border:2px solid var(--ink);border-radius:13px;background:rgba(23,39,36,.82);color:white;font-weight:900}.dpad{grid-template-columns:54px 54px 54px;grid-template-rows:54px 54px}.dpad .up{grid-column:2}.dpad .left{grid-row:2;grid-column:1}.dpad .down{grid-row:2;grid-column:2}.dpad .right{grid-row:2;grid-column:3}.actions{display:none;position:absolute;right:12px;bottom:18px;gap:8px;pointer-events:auto}.actions button{width:66px;height:66px;font-size:9px}@media(max-width:720px){.top{top:8px;left:8px;right:8px;grid-template-columns:1fr auto}.brand{display:none}.budget{min-width:0}.stats{gap:5px}.stat{min-width:64px;padding:6px}.objective{left:8px;bottom:82px;max-width:220px}.speed{right:8px;bottom:82px}.dpad,.actions{display:flex}.dpad{display:grid}.panel.startpanel{padding:25px}.how{grid-template-columns:1fr}.toast{top:20%}}
 </style>
 </head>
 <body>
-<div id="game"><canvas id="scene" aria-label="Isometric hardware store game"></canvas>
-<div id="topbar"><div class="brand"><small>MARITAL HARDWARE CO.</small><strong>HONEY, I SHRUNK <span>THE BUDGET!</span></strong></div><div class="stat money"><label>IN THE CART</label><b id="spent">$0</b></div><div class="budget"><div class="budgetline"><span>REMAINING BUDGET</span><b id="remaining">$240</b></div><div class="track"><div class="fill" id="fill"></div></div></div><div class="rightstats"><div class="stat time"><label>CHECKOUT IN</label><b id="clock">1:15</b></div><div class="stat"><label>GOODIES</label><b id="count">0</b></div><button class="sound" id="sound" aria-label="Toggle sound">♫</button></div></div>
-<div class="toast" id="toast"></div><div id="lower"><div class="objective"><div class="eyebrow">THE PLAN (HER VERSION)</div><p>Get the <em>good stuff</em> to checkout before she finds more pillows.</p></div><div class="keys"><span class="keygroup"><i class="key">W</i><span class="keygroup"><i class="key">A</i><i class="key">S</i><i class="key">D</i></span></span><span class="keyhint">MOVE</span><i class="key">E</i><span class="keyhint">SNAG</span><i class="key">SPACE</i><span> DISTRACT</span></div></div>
-<div id="touch"><div class="dpad"><button class="touchbtn up" data-key="ArrowUp">▲</button><button class="touchbtn left" data-key="ArrowLeft">◀</button><button class="touchbtn down" data-key="ArrowDown">▼</button><button class="touchbtn right" data-key="ArrowRight">▶</button></div><div class="actions"><button class="touchbtn" data-action="grab">GRAB<br>E</button><button class="touchbtn" data-action="distract">DISTRACT<br>SPACE</button></div></div>
-<div id="start"><div class="panel"><div class="sticker">$240<br>LIMIT!</div><div class="kicker">A DOMESTIC CO-OP (YOU'RE SOLO)</div><h1>One cart.<br><span>Two agendas.</span></h1><p class="intro">It's Saturday at the hardware store. Your wife has spotted the decorative pillows. You have spotted the power tools. The shared credit card has spotted trouble.</p><div class="how"><div><b>🛒 You: the husband</b>WASD / arrows to steer. Press <strong>E</strong> by a tool to sneak it into the cart.</div><div><b>🌿 Her: the wife</b>She shops on instinct. Distract her with <strong>SPACE</strong> when she gets too close to the plants.</div></div><button class="btn" id="play">LET'S GO SHOPPING →</button><span class="fine">75 SEC · $240 LIMIT · NO RETURNS</span></div></div>
-<div id="end" class="hidden"><div class="panel endpanel"><div class="sticker" id="endsticker">RECEIPT<br>READY</div><div class="kicker">THE PARKING LOT AWAITS</div><h1 id="endtitle">Checkout!</h1><p class="intro" id="endcopy"></p><button class="btn" id="again">RUN IT BACK →</button></div></div>
+<div id="game">
+<div class="hud">
+<div class="top"><div class="brand"><small>MARITAL HARDWARE CO.</small><strong>HONEY, I SHRUNK <span>THE BUDGET!</span></strong></div><div class="budget"><div class="budgetline"><span>SHARED BUDGET</span><b id="remaining">$240</b></div><div class="track"><div class="fill" id="fill"></div></div></div><div class="stats"><div class="stat"><label>CHECKOUT</label><b id="clock">1:15</b></div><div class="stat"><label>CART</label><b id="spent">$0</b></div></div></div>
+<div class="objective"><small>THE PLAN</small><b id="objective">Snag tools. Lose the wife. Make checkout.</b></div><div class="crosshair"></div><div class="speed"><b id="speed">0</b><small>KM/H</small></div><div class="toast" id="toast"></div>
+<div class="dpad"><button class="up" data-key="KeyW">▲</button><button class="left" data-key="KeyA">◀</button><button class="down" data-key="KeyS">▼</button><button class="right" data-key="KeyD">▶</button></div><div class="actions"><button data-action="grab">GRAB<br>E</button><button data-action="distract">DISTRACT</button></div>
 </div>
-<script>
-(()=>{
-'use strict';
-const canvas=document.querySelector('#scene'),ctx=canvas.getContext('2d');
-const ui={spent:document.querySelector('#spent'),remaining:document.querySelector('#remaining'),fill:document.querySelector('#fill'),clock:document.querySelector('#clock'),count:document.querySelector('#count'),toast:document.querySelector('#toast'),start:document.querySelector('#start'),end:document.querySelector('#end')};
-let W=0,H=0,DPR=1,scale=1,camera={x:0,y:0},running=false,ended=false,seconds=75,spent=0,goodies=0,wifeCooldown=5,toastTimer=0,distract=0,last=0,sound=true,audio;
-const LIMIT=240, keys={};
-const husband={x:135,y:645,face:1,step:0};
-const wife={x:190,y:620,face:1,step:0,target:null};
-const cart={x:135,y:645};
-const items=[];
-const colors={
- tool:{body:'#ed714f',dark:'#a84235',light:'#ffb06b'},
- plant:{body:'#61a975',dark:'#37734e',light:'#9dce77'},
- pillow:{body:'#e7a9a0',dark:'#bd777c',light:'#ffe0c4'},
- cable:{body:'#557ea0',dark:'#34536f',light:'#92bad0'},
- screws:{body:'#a7a8a1',dark:'#747a76',light:'#e3dfc9'},
- pot:{body:'#dfa16b',dark:'#a8694b',light:'#f3c891'}
-};
-const decorDefs=[
- ['PATIO PILLOW',24,'pillow'],['MONSTERA',34,'plant'],['THROW PILLOW',18,'pillow'],['CERAMIC POT',16,'pot'],['FERN (MEDIUM)',22,'plant'],['CUSHION SET',29,'pillow'],['TINY OLIVE TREE',39,'plant'],['WOVEN PLANTER',21,'pot'],['ACCENT PILLOW',26,'pillow']
-];
-const toolDefs=[
- ['POWER DRILL',58,'tool'],['EXTENSION CORD',19,'cable'],['SCREW ASSORTMENT',12,'screws'],['LASER LEVEL',44,'tool'],['COPPER CABLE',27,'cable'],['MYSTERY SCREWS',9,'screws'],['CORDLESS DRIVER',51,'tool'],['VERY LONG CABLE',23,'cable'],['TITANIUM SCREWS',15,'screws'],['IMPACT WRENCH',62,'tool']
-];
-// A compact little big-box store: broad aisles, moody teal racks and dangerously attractive end caps.
-const fixtures=[];
-for(let i=0;i<4;i++){
- const x=260+i*180;
- fixtures.push({x,y:170,dx:120,dy:48,h:82,type:'rack',label:['TOOLS','ELECTRICAL','FASTENERS','GARDEN'][i]});
- fixtures.push({x:x+38,y:430,dx:115,dy:48,h:75,type:'rack',label:['OUTDOOR','DECOR','POTS','HOME'][i]});
+<div id="start" class="screen"><div class="panel startpanel"><small>MARITAL HARDWARE CO. · 3D CHASE</small><h1>One cart.<br><span>Two agendas.</span></h1><p>Push the cart through a huge hardware-store aisle maze. Grab tools, dodge your wife, and hit checkout before the clock and the shared card run out.</p><div class="how"><div><b>DRIVE</b>WASD / arrows · drift with A / D</div><div><b>SURVIVE</b>E grabs · Space distracts · drift hard</div></div><button class="btn" id="play">START THE CHASE →</button></div></div>
+<div id="end" class="screen hidden"><div class="panel startpanel" style="text-align:center"><small>THE PARKING LOT AWAITS</small><h1 id="endtitle">Checkout!</h1><p id="endcopy"></p><button class="btn" id="again">RUN IT BACK →</button></div></div>
+</div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const ui={remaining:document.querySelector('#remaining'),fill:document.querySelector('#fill'),clock:document.querySelector('#clock'),spent:document.querySelector('#spent'),speed:document.querySelector('#speed'),toast:document.querySelector('#toast'),start:document.querySelector('#start'),end:document.querySelector('#end')};
+const game=document.querySelector('#game');
+const scene=new THREE.Scene();scene.background=new THREE.Color(0xaab7a3);scene.fog=new THREE.Fog(0xaab7a3,30,95);
+const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,180);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;game.prepend(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xeef5d8,0x3d4c43,2.4));const sun=new THREE.DirectionalLight(0xfff1ca,3);sun.position.set(-25,55,-20);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-55;sun.shadow.camera.right=55;sun.shadow.camera.top=55;sun.shadow.camera.bottom=-55;scene.add(sun);
+const C={floor:0xaaa68f,aisle:0xded5bd,rack:0x36584f,steel:0x60736d,orange:0xf07352,cream:0xfff8e8,lime:0xa2c85d};
+const mat=(c,rough=.75)=>new THREE.MeshStandardMaterial({color:c,roughness:rough});
+const box=(w,h,d,m,x=0,y=h/2,z=0)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;scene.add(o);return o};
+// Store shell and floor
+box(100,.45,100,mat(C.floor),0,-.22,0).receiveShadow=true;
+const floorGrid=new THREE.GridHelper(100,25,0x777c65,0x918f78);floorGrid.position.y=.02;scene.add(floorGrid);
+for(let z=-42;z<=42;z+=14){const stripe=box(100,.025,3,mat(C.aisle),0,.02,z);stripe.receiveShadow=true}
+function shelf(x,z,rotation=0,width=14,depth=3){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rotation;scene.add(g);for(const sx of [-width/2,width/2]){const p=new THREE.Mesh(new THREE.BoxGeometry(.35,7,.35),mat(0x24443d));p.position.set(sx,3.5,0);p.castShadow=true;g.add(p)}for(let y=1.2;y<6.8;y+=1.35){const s=new THREE.Mesh(new THREE.BoxGeometry(width,.16,depth),mat(0x88a092));s.position.set(0,y,0);s.castShadow=true;s.receiveShadow=true;g.add(s);for(let i=-4;i<=4;i++){const q=new THREE.Mesh(new THREE.BoxGeometry(.65,.85,.7),mat([0xe08055,0xd3b66d,0x70a89a,0x8199a6][(i+4)%4]));q.position.set(i*1.45,y+.5,(Math.random()<.5?-1:1)*.45);q.castShadow=true;g.add(q)}}return g}
+// Long open aisles
+for(let x=-38;x<=38;x+=19)shelf(x,-18,0,14,3);
+for(let x=-38;x<=38;x+=19)shelf(x,18,0,14,3);
+// Wide entrance and checkout
+box(100,.12,8,mat(0x263f39),0,.04,43);const register=box(13,4,5,mat(0xd59a58),30,2,40);const sign=new THREE.Mesh(new THREE.BoxGeometry(7,1.2,.25),mat(C.cream));sign.position.set(30,5.2,40);scene.add(sign);
+function person(shirt,pants,hair){const g=new THREE.Group();const legs=new THREE.Mesh(new THREE.CapsuleGeometry(.38,1.1,4,8),mat(pants));legs.position.y=1.35;legs.castShadow=true;g.add(legs);const body=new THREE.Mesh(new THREE.CapsuleGeometry(.72,1.35,5,8),mat(shirt));body.position.y=3;body.scale.z=.75;body.castShadow=true;g.add(body);const head=new THREE.Mesh(new THREE.SphereGeometry(.55,16,12),mat(0xe0ad82));head.position.y=4.55;head.castShadow=true;g.add(head);const hairMesh=new THREE.Mesh(new THREE.SphereGeometry(.57,12,8,0,Math.PI*2,0,Math.PI*.48),mat(hair));hairMesh.position.y=4.75;g.add(hairMesh);return g}
+const player=person(0x4b91a2,0x354e50,0x433a31);scene.add(player);const wife=person(0xe96f5b,0x536a83,0x45352e);wife.position.set(-8,0,14);scene.add(wife);
+// Shopping cart with basket and wheels
+const cart=new THREE.Group();const basket=new THREE.Mesh(new THREE.BoxGeometry(3.7,1.8,5),mat(0x6a8178,.45));basket.position.set(0,2.2,-1.6);basket.scale.set(.82,.72,.72);basket.castShadow=true;cart.add(basket);const railMat=new THREE.MeshStandardMaterial({color:0xbfd0c4,wireframe:true,roughness:.4});const rails=new THREE.Mesh(new THREE.BoxGeometry(4,2.05,5.3),railMat);rails.position.copy(basket.position);cart.add(rails);for(const x of [-1.7,1.7])for(const z of [-3.8,-.2]){const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.28,.28,.18,12),mat(0x202b29));wheel.rotation.z=Math.PI/2;wheel.position.set(x,.35,z);wheel.castShadow=true;cart.add(wheel)}cart.position.set(0,0,30);scene.add(cart);
+const items=[],itemGroup=new THREE.Group();scene.add(itemGroup);
+const defs=[['POWER DRILL',58,'tool',-34,-10],['LASER LEVEL',44,'tool',-15,-10],['DRIVER',51,'tool',4,-10],['IMPACT WRENCH',62,'tool',23,-10],['CABLE',19,'cable',35,-10],['SCREWS',12,'screw',-34,8],['COPPER CABLE',27,'cable',-15,8],['ASSORTMENT',15,'screw',4,8],['CORDLESS TOOL',51,'tool',23,8],['PATIO PILLOW',24,'pillow',-34,25],['MONSTERA',34,'plant',-15,25],['THROW PILLOW',18,'pillow',4,25],['FERN',22,'plant',23,25],['ACCENT PILLOW',26,'pillow',35,25]];
+function makeItem(name,price,kind,x,z,owner){let mesh;if(kind==='tool'||kind==='screw'){mesh=new THREE.Mesh(new THREE.BoxGeometry(kind==='tool'?1.5:.9,kind==='tool'?1:.55,1),mat(kind==='tool'?0xf07352:0xbcc0b4));mesh.position.y=kind==='tool'?1:0.55}else if(kind==='cable'){mesh=new THREE.Mesh(new THREE.TorusGeometry(.55,.12,8,16),mat(0x557ea0));mesh.rotation.x=Math.PI/2;mesh.position.y=.7}else if(kind==='pillow'){mesh=new THREE.Mesh(new THREE.BoxGeometry(1.5,.45,1.1),mat(0xd78e8c));mesh.position.y=.7}else{mesh=new THREE.Mesh(new THREE.CylinderGeometry(.65,.5,1.3,12),mat(0x9a734f));const leaves=new THREE.Mesh(new THREE.ConeGeometry(.9,2.2,7),mat(0x579b63));leaves.position.y=1.7;mesh.add(leaves);mesh.position.y=.65}mesh.position.x=x;mesh.position.z=z;mesh.castShadow=true;itemGroup.add(mesh);items.push({name,price,kind,owner,mesh,alive:true})}
+defs.forEach(d=>makeItem(d[0],d[1],d[2],d[3],d[4],d[2]==='pillow'||d[2]==='plant'?'wife':'player'));
+let running=false,ended=false,seconds=75,spent=0,goodies=0,distractTimer=0,wifeCooldown=4.5,last=performance.now(),toastTimer=0;const LIMIT=240,keys={};const pos=new THREE.Vector3(0,0,30),cartPos=pos.clone().add(new THREE.Vector3(0,0,0)),vel=new THREE.Vector3();let heading=0,wifeTarget=null;
+function message(text){ui.toast.textContent=text;ui.toast.classList.add('show');toastTimer=2.2}function updateUI(){ui.spent.textContent='$'+spent;const left=LIMIT-spent;ui.remaining.textContent='$'+left;ui.fill.style.width=`${Math.max(0,left/LIMIT*100)}%`;ui.fill.style.background=left<55?'#ff735d':left<100?'#efbd58':'#a2c85d';ui.clock.textContent=`${Math.floor(seconds/60)}:${String(Math.ceil(seconds%60)).padStart(2,'0')}`}
+function nearest(owner){let best=null,bestD=3;for(const i of items){if(!i.alive||i.owner!==owner)continue;const d=i.mesh.position.distanceTo(pos);if(d<bestD){best=i;bestD=d}}return best}
+function collect(i,who){if(!i?.alive)return;if(i.price>LIMIT-spent){message('Too pricey! The card says no.');return}i.alive=false;i.mesh.visible=false;spent+=i.price;goodies++;updateUI();message(who==='wife'?`She grabbed ${i.name}!`:`${i.name} slipped into the cart!`);if(spent>=LIMIT)finish(false,'The budget is toast!','One last beep from the card. You pushed it too far.')}
+function finish(win,title,copy){if(ended)return;ended=true;running=false;document.querySelector('#endtitle').textContent=title;document.querySelector('#endcopy').textContent=copy;ui.end.classList.remove('hidden')}
+function begin(){spent=0;goodies=0;seconds=75;distractTimer=0;ended=false;running=true;pos.set(0,0,30);vel.set(0,0,0);heading=0;wife.position.set(-8,0,14);wifeTarget=null;items.forEach(i=>{i.alive=true;i.mesh.visible=true});ui.start.classList.add('hidden');ui.end.classList.add('hidden');updateUI();message('Go! Hit the tool aisles.');last=performance.now()}
+function grab(){if(!running)return;if(pos.distanceTo(new THREE.Vector3(30,0,40))<7){finish(true,'Checkout!','You made it out with '+goodies+' goodies and $'+(LIMIT-spent)+' left. Mostly intact.');return}const i=nearest('player');i?collect(i,'player'):message('Nothing close enough. Chase the glowing aisles.')}
+function distract(){if(!running||distractTimer>0)return;distractTimer=3.3;wifeTarget=null;message('“Look—clearance pottery!”');}
+window.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();keys[e.code]=true;if(e.repeat)return;if(e.code==='KeyE')grab();if(e.code==='Space')distract();if(e.code==='Enter'&&!running&&!ended)begin()});window.addEventListener('keyup',e=>keys[e.code]=false);
+document.querySelectorAll('[data-key]').forEach(b=>{const c=b.dataset.key;b.addEventListener('pointerdown',e=>{e.preventDefault();keys[c]=true});b.addEventListener('pointerup',()=>keys[c]=false);b.addEventListener('pointercancel',()=>keys[c]=false)});document.querySelector('[data-action="grab"]').addEventListener('pointerdown',grab);document.querySelector('[data-action="distract"]').addEventListener('pointerdown',distract);document.querySelector('#play').addEventListener('click',begin);document.querySelector('#again').addEventListener('click',begin);
+window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+function move(dt){const forward=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0);const turn=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0);heading-=turn*dt*(.4+Math.min(Math.abs(vel.length())*.01,1.1));const accel=new THREE.Vector3(Math.sin(heading),0,Math.cos(heading)).multiplyScalar(forward*26*dt);vel.add(accel);vel.multiplyScalar(Math.pow(.965,dt*60));const max=forward?14:7;if(vel.length()>max)vel.setLength(max);pos.addScaledVector(vel,dt);pos.x=THREE.MathUtils.clamp(pos.x,-47,47);pos.z=THREE.MathUtils.clamp(pos.z,-43,43);player.position.copy(pos);cartPos.lerp(pos.clone().add(new THREE.Vector3(-Math.sin(heading)*5,0,-Math.cos(heading)*5)),1-Math.pow(.08,dt));cart.position.copy(cartPos);cart.rotation.y=heading+THREE.MathUtils.clamp(-turn*.12,-.25,.25);player.rotation.y=heading;ui.speed.textContent=Math.round(vel.length()*4.2);
+// Wife chases the nearest decor; distraction cancels it.
+if(distractTimer>0)distractTimer-=dt;if(wifeCooldown>0)wifeCooldown-=dt;if(distractTimer<=0){if(!wifeTarget||!wifeTarget.alive){const opts=items.filter(i=>i.alive&&i.owner==='wife').sort((a,b)=>a.mesh.position.distanceTo(wife.position)-b.mesh.position.distanceTo(wife.position));wifeTarget=opts[0]}if(wifeTarget){const to=wifeTarget.mesh.position.clone().sub(wife.position);to.y=0;if(to.length()>1){to.normalize();wife.position.addScaledVector(to,dt*5.5);wife.rotation.y=Math.atan2(to.x,to.z)}else if(wifeCooldown<=0){collect(wifeTarget,'wife');wifeTarget=null;wifeCooldown=5.8}}}
 }
-function addItem(def,x,y,owner='player'){items.push({name:def[0],price:def[1],kind:def[2],x,y,owner,alive:true,wobble:Math.random()*6.28});}
-const coordsTools=[[282,235],[460,235],[636,235],[822,235],[345,350],[550,350],[742,350],[905,350],[205,280],[915,430]];
-const coordsDecor=[[300,515],[450,520],[600,525],[750,520],[865,525],[240,460],[500,600],[690,600],[900,590]];
-toolDefs.forEach((d,i)=>addItem(d,...coordsTools[i]));decorDefs.forEach((d,i)=>addItem(d,...coordsDecor[i],'wife'));
-function project(x,y,z=0){return {x:(x-y)*.72,y:(x+y)*.39-z};}
-function resize(){const r=canvas.getBoundingClientRect();DPR=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;canvas.width=Math.round(W*DPR);canvas.height=Math.round(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0);scale=Math.min(W/1450,H/770);}
-window.addEventListener('resize',resize);resize();
-function screen(x,y,z=0){const p=project(x,y,z);return {x:W/2+(p.x-camera.x)*scale,y:H/2+(p.y-camera.y)*scale};}
-function poly(points,fill,stroke=null,lw=1){ctx.beginPath();points.forEach((p,i)=>{const q=screen(p[0],p[1],p[2]||0);i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y)});ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.lineWidth=lw;ctx.strokeStyle=stroke;ctx.stroke()}}
-function line(points,color,width=2){ctx.beginPath();points.forEach((p,i)=>{const q=screen(p[0],p[1],p[2]||0);i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y)});ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke()}
-function box(x,y,dx,dy,h,top,front,side,outline='#24423d'){
- poly([[x,y,0],[x+dx,y,0],[x+dx,y+dy,0],[x,y+dy,0]],front,outline,1);
- poly([[x,y,0],[x+dx,y,0],[x+dx,y,h],[x,y,h]],side,outline,1);
- poly([[x+dx,y,0],[x+dx,y+dy,0],[x+dx,y+dy,h],[x+dx,y,h]],front,outline,1);
- poly([[x,y,h],[x+dx,y,h],[x+dx,y+dy,h],[x,y+dy,h]],top,outline,1);
-}
-function oval(x,y,rx,ry,color){const p=screen(x,y);ctx.beginPath();ctx.ellipse(p.x,p.y,rx*scale,ry*scale,0,0,Math.PI*2);ctx.fillStyle=color;ctx.fill()}
-function drawFloor(){
- // Store footprint and warm, graphic tile grid
- poly([[0,0],[1000,0],[1000,760],[0,760]],'#d5cbb1');
- for(let x=0;x<=1000;x+=80)line([[x,0],[x,760]],'#c7bea8',.75);
- for(let y=0;y<=760;y+=80)line([[0,y],[1000,y]],'#c7bea8',.75);
- // Aisle runners
- for(let y of [286,390,548])poly([[55,y],[970,y],[970,y+68],[55,y+68]],'#e7dfcd');
- // Entrance apron and checkout
- poly([[0,720],[1000,720],[1000,760],[0,760]],'#263f39');
- box(850,80,95,52,45,'#f1bd6a','#b87b42','#d69750');
- const p=screen(895,94,49);ctx.fillStyle='#263f39';ctx.font=`700 ${Math.max(8,10*scale)}px DM Mono, monospace`;ctx.textAlign='center';ctx.fillText('CHECKOUT',p.x,p.y);
- // subtle endcap graphics
-}
-function drawFixtures(){
- for(const f of fixtures){
-  // Shelf posts and shelves, drawn as sturdy perspective boxes
-  box(f.x,f.y,f.dx,f.dy,f.h,'#42645a','#27453f','#35584f','#193732');
-  for(let z=18;z<f.h;z+=25){
-   poly([[f.x+5,f.y+3,z],[f.x+f.dx-5,f.y+3,z],[f.x+f.dx-5,f.y+f.dy-2,z],[f.x+5,f.y+f.dy-2,z]],'#9caa8f','#304d42',1);
-   // tiny colored merchandise blocks
-   for(let j=0;j<6;j++){
-    const xx=f.x+10+j*17, h=6+(j%3)*3;
-    box(xx,f.y+7,10,13,h,['#e08055','#d9bb73','#70a89a','#7e91a6','#e3d4ac','#d87971'][j], '#47665a','#6b8570','#557363');
-   }
-  }
-  // aisle marker on front face
-  const c=screen(f.x+f.dx/2,f.y+f.dy/2,f.h+7);ctx.fillStyle='#f1d47e';ctx.font=`700 ${Math.max(7,8*scale)}px DM Mono,monospace`;ctx.textAlign='center';ctx.fillText(f.label,c.x,c.y);
- }
-}
-function drawPlant(x,y,s=1){
- box(x-10*s,y-8*s,20*s,15*s,16*s,'#efb779','#bd794e','#d8955e','#774c3a');
- const base=screen(x,y,18*s);ctx.strokeStyle='#468554';ctx.lineWidth=3*scale*s;
- for(let i=0;i<5;i++){const a=(-Math.PI/2)+(i-2)*.62;const len=(18+Math.sin(i*2)*4)*scale*s;ctx.beginPath();ctx.moveTo(base.x,base.y);ctx.lineTo(base.x+Math.cos(a)*len,base.y+Math.sin(a)*len);ctx.stroke();ctx.beginPath();ctx.ellipse(base.x+Math.cos(a)*len*.78,base.y+Math.sin(a)*len*.78,6*scale*s,3.5*scale*s,a,0,Math.PI*2);ctx.fillStyle=['#6eb274','#5c9e67','#89bf72'][i%3];ctx.fill()}
-}
-function drawItem(item,t){
- if(!item.alive)return;const lift=2+Math.sin(t*.004+item.wobble)*2;
- const sc=item.kind==='plant'?1.05:1;
- if(item.kind==='plant'||item.kind==='pot'){drawPlant(item.x,item.y,sc);if(item.kind==='pot'){box(item.x-8,item.y-6,16,13,8,'#e8c586','#ca8b5b','#b9764d','#774c3a')}}
- else if(item.kind==='pillow'){
-  const x=item.x,y=item.y;poly([[x-14,y-6,lift],[x-8,y-15,lift],[x+10,y-13,lift],[x+16,y-2,lift],[x+9,y+11,lift],[x-11,y+9,lift]],'#d78e8c','#8f5a61',2);
-  line([[x-8,y-7,lift+1],[x+8,y-3,lift+1],[x+3,y+5,lift+1]],'#f5d2bb',1.5);
- }
- else if(item.kind==='tool'){
-  const c=colors.tool;box(item.x-12,item.y-9,19,16,11,c.light,c.dark,c.body,'#704431');
-  const p=screen(item.x+4,item.y-1,14);ctx.fillStyle='#44514b';ctx.fillRect(p.x-2*scale,p.y-2*scale,5*scale,16*scale);ctx.fillStyle='#66716b';ctx.fillRect(p.x-6*scale,p.y+10*scale,12*scale,4*scale);
- }
- else if(item.kind==='cable'){
-  const p=screen(item.x,item.y,6);ctx.beginPath();ctx.ellipse(p.x,p.y,13*scale,8*scale,.2,0,Math.PI*2);ctx.strokeStyle=colors.cable.body;ctx.lineWidth=5*scale;ctx.stroke();ctx.beginPath();ctx.ellipse(p.x,p.y,7*scale,4*scale,.2,0,Math.PI*2);ctx.strokeStyle='#bdd3d6';ctx.lineWidth=1.5*scale;ctx.stroke();
- }
- else {box(item.x-11,item.y-8,20,15,9,colors.screws.light,colors.screws.dark,colors.screws.body,'#49534f');}
- // tiny price tag on the ground-side of every collectible
- const q=screen(item.x+17,item.y+13,4);ctx.fillStyle='#fff8e8';ctx.strokeStyle='#233b35';ctx.lineWidth=1;ctx.beginPath();ctx.roundRect(q.x-17*scale,q.y-8*scale,34*scale,15*scale,4*scale);ctx.fill();ctx.stroke();ctx.fillStyle='#263b35';ctx.font=`700 ${Math.max(7,8*scale)}px DM Mono,monospace`;ctx.textAlign='center';ctx.fillText('$'+item.price,q.x,q.y+3*scale);
-}
-function drawCharacter(person,isWife,t){
- const x=person.x,y=person.y,bob=Math.sin(t*.012+person.step)*1.7;
- oval(x,y+7,14,8,'#b9ad96');
- // feet, tiny stride
- const stride=Math.sin(t*.018+person.step)*3;
- oval(x-5,y+2,4,3,'#31453e');oval(x+5,y+2,4,3,'#31453e');
- const c=isWife?{shirt:'#e96f5b',pants:'#536a83',skin:'#f0bc92',hair:'#45352e'}:{shirt:'#4b91a2',pants:'#354e50',skin:'#dba783',hair:'#433a31'};
- // legs and torso
- box(x-8,y-13+bob,7,12,11,c.pants,'#314a4c','#3b5556','#263c39');box(x+1,y-13+bob,7,12,11,c.pants,'#314a4c','#3b5556','#263c39');
- box(x-12,y-31+bob,24,19,24,c.shirt,isWife?'#bb544d':'#346c7a',isWife?'#d96657':'#3d8190','#263e3b');
- const head=screen(x,y-39+bob);ctx.beginPath();ctx.arc(head.x,head.y,9*scale,0,Math.PI*2);ctx.fillStyle=c.skin;ctx.fill();ctx.strokeStyle='#684c3f';ctx.lineWidth=1*scale;ctx.stroke();
- const hair=screen(x,y-45+bob);ctx.beginPath();ctx.ellipse(hair.x,hair.y,9*scale,5*scale,0,Math.PI,Math.PI*2);ctx.fillStyle=c.hair;ctx.fill();
- // nose faces current direction
- const nose=screen(x+person.face*8,y-39+bob);ctx.fillStyle='#e9aa83';ctx.beginPath();ctx.arc(nose.x,nose.y,2*scale,0,Math.PI*2);ctx.fill();
- if(isWife){const p=screen(x-7,y-48+bob);ctx.fillStyle='#f2c348';ctx.beginPath();ctx.arc(p.x,p.y,3*scale,0,Math.PI*2);ctx.fill()}
-}
-function drawCart(t){
- const x=cart.x,y=cart.y;
- oval(x,y+8,28,12,'#aca58f');
- // Basket rails follow iso coordinates
- line([[x-21,y-2,23],[x+18,y-2,23],[x+22,y+18,23],[x-17,y+18,23],[x-21,y-2,23]],'#354e49',2.4*scale);
- line([[x-21,y-2,23],[x-15,y+18,4],[x+20,y+18,4],[x+18,y-2,23]],'#6e8a7d',1.5*scale);
- line([[x+18,y-2,23],[x+32,y-7,35],[x+29,y-4,35]],'#344d47',2.5*scale);
- // goodies peeking from the basket
- if(goodies){for(let i=0;i<Math.min(5,goodies);i++){const p=screen(x-12+i*5,y+5,27+(i%2)*5);ctx.fillStyle=['#e87558','#75a66d','#dcaf78','#6993aa','#d49596'][i];ctx.beginPath();ctx.arc(p.x,p.y,4*scale,0,Math.PI*2);ctx.fill()}}
- oval(x-16,y+19,4,4,'#32423e');oval(x+16,y+19,4,4,'#32423e');
-}
-function drawWorld(t){
- ctx.clearRect(0,0,W,H);const cp=project(husband.x,husband.y);camera.x=cp.x;camera.y=cp.y;
- ctx.fillStyle='#c7c0a9';ctx.fillRect(0,0,W,H);drawFloor();drawFixtures();
- // goods and shoppers sorted by their ground position
- const actors=[...items.filter(i=>i.alive).map(i=>({y:i.x+i.y,draw:()=>drawItem(i,t)})),{y:husband.x+husband.y-2,draw:()=>drawCart(t)},{y:wife.x+wife.y,draw:()=>drawCharacter(wife,true,t)},{y:husband.x+husband.y,draw:()=>drawCharacter(husband,false,t)}].sort((a,b)=>a.y-b.y);
- actors.forEach(a=>a.draw());
- // soft edge vignette and top-left store sign
- const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(29,55,48,.12)');g.addColorStop(.24,'transparent');g.addColorStop(1,'rgba(24,48,40,.1)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-}
-function message(text){ui.toast.textContent=text;ui.toast.classList.add('show');toastTimer=2.1}
-function beep(freq=440,dur=.08,type='sine'){if(!sound)return;try{audio??=new(window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.08,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+dur);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+dur)}catch{}}
-function updateUI(){ui.spent.textContent='$'+spent;const left=LIMIT-spent;ui.remaining.textContent='$'+left;ui.fill.style.width=`${Math.max(0,left/LIMIT*100)}%`;ui.fill.style.background=left<55?'#ff745d':left<100?'#f1bd56':'#a1d85e';ui.count.textContent=goodies;ui.clock.textContent=`${Math.floor(seconds/60)}:${String(Math.ceil(seconds%60)).padStart(2,'0')}`}
-function collect(item,who){if(!item||!item.alive)return;const remaining=LIMIT-spent;if(item.price>remaining){message(`Too pricey! Only $${remaining} left — ${item.name} is ${item.price}.`);beep(140,.16,'triangle');return}item.alive=false;spent+=item.price;goodies++;updateUI();beep(who==='wife'?620:830,.1,'sine');if(who==='wife')message(`She got ${item.name.toLowerCase()}! −$${item.price}.`);else message(`${item.name} acquired. Don't tell her. −$${item.price}.`);if(spent>=LIMIT)finish(false,'The budget is toast!','You spent the last dollar on '+(who==='wife'?'one very lovely pillow.':'a suspiciously fancy power tool.')+' The hardware store wins.');}
-function nearestItem(person,owner=null){let best=null,d=1e9;for(const it of items){if(!it.alive||owner&&it.owner!==owner)continue;const n=Math.hypot(it.x-person.x,it.y-person.y);if(n<d){d=n;best=it}}return d<56?best:null}
-function finish(win,title,copy){if(ended)return;ended=true;running=false;document.querySelector('#endtitle').textContent=title;document.querySelector('#endcopy').textContent=copy;document.querySelector('#endsticker').innerHTML=win?'NICE<br>HAUL':'RECEIPT<br>READY';ui.end.classList.remove('hidden');beep(win?760:180,.25,win?'sine':'triangle')}
-function begin(){spent=0;goodies=0;seconds=75;wifeCooldown=4.5;distract=0;toastTimer=0;husband.x=135;husband.y=645;wife.x=190;wife.y=620;cart.x=husband.x;cart.y=husband.y;items.forEach((i,n)=>{i.alive=true;i.wobble=n*1.7});ended=false;running=true;ui.start.classList.add('hidden');ui.end.classList.add('hidden');updateUI();message('Go! Hit the tool aisle before she finds the pillows.');last=performance.now()}
-function move(dt){let dx=0,dy=0;if(keys.KeyW||keys.ArrowUp)dy--;if(keys.KeyS||keys.ArrowDown)dy++;if(keys.KeyA||keys.ArrowLeft)dx--;if(keys.KeyD||keys.ArrowRight)dx++;if(dx||dy){const l=Math.hypot(dx,dy);dx/=l;dy/=l;const speed=(keys.ShiftLeft?190:145)*dt;husband.x=Math.max(35,Math.min(965,husband.x+dx*speed));husband.y=Math.max(35,Math.min(710,husband.y+dy*speed));husband.face=dx<0?-1:dx>0?1:husband.face;husband.step+=dt*9}
- // cart trails at a pleasant shopping distance
- const tx=husband.x-dx*18,ty=husband.y-dy*18;cart.x+=(tx-cart.x)*Math.min(1,dt*8);cart.y+=(ty-cart.y)*Math.min(1,dt*8);
- // Wife's single-minded autonomous pursuit of home accents.
- if(distract>0)distract-=dt;
- if(wifeCooldown>0)wifeCooldown-=dt;
- if(!wife.target||!wife.target.alive||distract>0){wife.target=null;if(distract<=0){const opts=items.filter(i=>i.alive&&i.owner==='wife').sort((a,b)=>Math.hypot(a.x-wife.x,a.y-wife.y)-Math.hypot(b.x-wife.x,b.y-wife.y));wife.target=opts[0]||null}}
- if(wife.target&&distract<=0){const dx=wife.target.x-wife.x,dy=wife.target.y-wife.y,d=Math.hypot(dx,dy);if(d>22){wife.x+=dx/d*83*dt;wife.y+=dy/d*83*dt;wife.face=dx<0?-1:1;wife.step+=dt*8}else if(wifeCooldown<=0){collect(wife.target,'wife');wife.target=null;wifeCooldown=5.8+Math.random()*2.8}}
- // A distracting shout buys precious time, then the wife remembers the throw pillows.
-}
-function attemptGrab(){if(!running)return;if(Math.hypot(husband.x-895,husband.y-112)<72){finish(true,'Checkout!','You made it out with '+goodies+' goodies, spent $'+spent+' of $'+LIMIT+' and kept the marriage mostly intact.');return}const it=nearestItem(husband,'player');if(it)collect(it,'player');else message('Nothing within arm’s reach. Follow the little price tags!')}
-function doDistract(){if(!running||distract>0)return;distract=3.3;wife.target=null;message('“Look, a clearance sign!” She is distracted for 3 seconds.');beep(310,.12,'square')}
-window.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();keys[e.code]=true;if(e.repeat)return;if(e.code==='KeyE')attemptGrab();if(e.code==='Space')doDistract();if(e.code==='Escape'&&running){running=false;message('Shopping paused. Press ENTER to resume.')}else if(e.code==='Enter'&&!running&&!ended&&ui.start.classList.contains('hidden')){running=true;last=performance.now()}});
-window.addEventListener('keyup',e=>keys[e.code]=false);
-document.querySelectorAll('.touchbtn[data-key]').forEach(b=>{const code=b.dataset.key;b.addEventListener('pointerdown',e=>{e.preventDefault();keys[code]=true;b.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(k=>b.addEventListener(k,()=>keys[code]=false))});
-document.querySelector('[data-action="grab"]').addEventListener('pointerdown',e=>{e.preventDefault();attemptGrab()});document.querySelector('[data-action="distract"]').addEventListener('pointerdown',e=>{e.preventDefault();doDistract()});
-document.querySelector('#play').addEventListener('click',begin);document.querySelector('#again').addEventListener('click',begin);
-document.querySelector('#sound').addEventListener('click',()=>{sound=!sound;document.querySelector('#sound').textContent=sound?'♫':'♪';if(sound)beep(520,.08)});
-function tick(now){const dt=Math.min(.04,(now-last)/1000||0);last=now;if(running&&!ended){seconds-=dt;if(seconds<=0){seconds=0;updateUI();finish(true,'A successful trip!','You made checkout with $'+(LIMIT-spent)+' left and '+goodies+' goodies in the cart. A legendary haul.');}else{move(dt);updateUI()}}if(toastTimer>0){toastTimer-=dt;if(toastTimer<=0)ui.toast.classList.remove('show')}drawWorld(now);requestAnimationFrame(tick)}
-updateUI();camera=project(husband.x,husband.y);requestAnimationFrame(tick);
-})();
+function animate(now){requestAnimationFrame(animate);const dt=Math.min(.04,(now-last)/1000||0);last=now;if(running&&!ended){seconds-=dt;if(seconds<=0){seconds=0;updateUI();finish(false,'Closed for inspection!','The checkout deadline beat you to the register.')}else{move(dt);updateUI()}}
+if(toastTimer>0){toastTimer-=dt;if(toastTimer<=0)ui.toast.classList.remove('show')}
+const behind=new THREE.Vector3(-Math.sin(heading)*10,7,-Math.cos(heading)*10).add(cartPos);camera.position.lerp(behind,1-Math.pow(.001,dt));camera.lookAt(pos.clone().add(new THREE.Vector3(Math.sin(heading)*5,2,Math.cos(heading)*5)));renderer.render(scene,camera)}
+updateUI();requestAnimationFrame(animate);
 </script>
 </body>
 </html>
